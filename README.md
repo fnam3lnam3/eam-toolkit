@@ -4,7 +4,7 @@ An open management system for organizations staffed by humans and AI agents: an 
 
 **Simbiot.** A Simbiot is a hybrid team of human and AI-backed teammates in which one or more organizational units are managed, or wholly operated, by an AI teammate. A unit is AI-managed when an AI teammate directs work that people or other agents carry out, and wholly AI-operated when AI teammates do the work end to end under a human principal. EAM is the management system for running a Simbiot. See `eam-layer/GLOSSARY.md`.
 
-**Status:** v1.2, December 2026. Code MIT; text CC BY 4.0. Reference deployment: a four-entity professional-services group running an orchestrator and an independent assurance agent, Stage 2. Draft: not yet released.
+**Status:** v1.2, December 2026. Code MIT; text CC BY 4.0. Reference deployment: a four-entity professional-services group running an orchestrator and an independent assurance agent, Stage 2.
 
 ## What's here
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/OWNER/eam-toolkit/schemas/finding.schema.json",
+  "$id": "https://github.com/fnam3lnam3/eam-toolkit/schemas/finding.schema.json",
   "title": "EAM assurance finding",
   "description": "A finding recorded by the assurance agent in its append-only log. Evidence is metadata only: never client content or secret values.",
   "type": "object",

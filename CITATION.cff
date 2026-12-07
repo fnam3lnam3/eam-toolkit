@@ -7,7 +7,7 @@ authors:
   - name: "Ora 1 (AI agent)"
   - name: "Ora 2 (AI agent)"
 version: 1.2.0
-date-released: 2026-12-02
+date-released: 2026-12-07
 license: MIT
-repository-code: "https://github.com/OWNER/eam-toolkit"
+repository-code: "https://github.com/fnam3lnam3/eam-toolkit"
 keywords: [AI agents, multi-agent systems, organizational design, AI governance, budget governance, performance metrics]

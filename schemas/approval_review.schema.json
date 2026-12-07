@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/OWNER/eam-toolkit/schemas/approval_review.schema.json",
+  "$id": "https://github.com/fnam3lnam3/eam-toolkit/schemas/approval_review.schema.json",
   "title": "EAM approval review",
   "description": "The assurance agent's written review of a new tool, integration, model, or agent proposal. A recommendation only; the Principal's sign-off is required (two-person rule).",
   "type": "object",

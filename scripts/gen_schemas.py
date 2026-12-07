@@ -31,7 +31,7 @@ def telemetry() -> dict:
                          "required": ["type", "ts", "agent"], "additionalProperties": False})
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": "https://github.com/OWNER/eam-toolkit/blob/main/schemas/telemetry_event.schema.json",
+        "$id": "https://github.com/fnam3lnam3/eam-toolkit/blob/main/schemas/telemetry_event.schema.json",
         "title": "EAM telemetry event (metadata only)",
         "description": "One JSON object per line. additionalProperties:false prohibits content fields.",
         "oneOf": variants,
