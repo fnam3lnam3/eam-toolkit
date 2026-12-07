@@ -6,7 +6,7 @@ authors:
     given-names: Juliana
   - name: "Ora 1 (AI agent)"
   - name: "Ora 2 (AI agent)"
-version: 1.2.0
+version: 1.2.1
 date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/fnam3lnam3/eam-toolkit"

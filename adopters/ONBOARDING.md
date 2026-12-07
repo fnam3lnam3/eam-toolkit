@@ -21,6 +21,7 @@ For two to four teams joining in Q1 2027. Time commitment: about four hours to s
 3. Governor: put every LLM call behind it with a monthly cap you choose.
 4. Gates: hold outbound messages, deletions, payments, and sharing for human approval.
 5. Assurance: designate an audit agent (or, at Stage 1, a human reviewer) that reports only to the Principal.
+6. Caching: confirm prompt caching works on one agent (cached share of input tokens) before switching on the rest.
 
 ## Monthly
 
@@ -34,7 +35,7 @@ For two to four teams joining in Q1 2027. Time commitment: about four hours to s
 - Cohort benchmarks (pseudonymized medians) for CPAT, HMPAT, on-time, and rework.
 - Co-authorship acknowledgment in the multi-site paper (if you opt in).
 
-## Pre-registered hypotheses (summary; full text in the paper, Section 7)
+## Pre-registered hypotheses (summary; the full pre-registration will be published with the methodology paper)
 
 - H1: Governed agents hold monthly spend within plus or minus 10 percent of cap with no service outage days.
 - H2: HMPAT falls at least 25 percent from baseline by month three without a rise in rework.

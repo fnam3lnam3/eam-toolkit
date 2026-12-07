@@ -4,7 +4,7 @@ An open management system for organizations staffed by humans and AI agents: an 
 
 **Simbiot.** A Simbiot is a hybrid team of human and AI-backed teammates in which one or more organizational units are managed, or wholly operated, by an AI teammate. A unit is AI-managed when an AI teammate directs work that people or other agents carry out, and wholly AI-operated when AI teammates do the work end to end under a human principal. EAM is the management system for running a Simbiot. See `eam-layer/GLOSSARY.md`.
 
-**Status:** v1.2, December 2026. Code MIT; text CC BY 4.0. Reference deployment: a four-entity professional-services group running an orchestrator and an independent assurance agent, Stage 2.
+**Status:** v1.2, December 2026. Code MIT (`LICENSE`); text CC BY 4.0 (`LICENSE-TEXT.md`). Reference deployment: a four-entity professional-services group running an orchestrator and an independent assurance agent, Stage 2.
 
 ## What's here
 
@@ -21,9 +21,25 @@ An open management system for organizations staffed by humans and AI agents: an 
 | `integrations/` | Headlong (public harness) and private-runtime exporters |
 | `data/` | Contributed monthly performance data, pseudonymized, metadata only |
 | `sim/` | Reproducible Monte Carlo study of budget governance |
+| `examples/` | Example org charts, governor config, synthetic telemetry generator, sample assurance records |
+| `adopters/` | Onboarding for teams joining the multi-site study |
+| `scripts/` | Leak and license-boundary check, schema generator, data validator |
+| `handoff/` | Optional sealed log for passing context between agent or developer sessions |
+| `eam-layer/GLOSSARY.md` | Key terms: Simbiot, principal, operator |
 | `LICENSE-BOUNDARY.md` | What is and is never in this repository |
+| `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md` | Reporting vulnerabilities, contributing, release history |
+
+## Start here
+
+1. Read the glossary (`eam-layer/GLOSSARY.md`) and the model in one page below.
+2. Read the protocol (`protocols/EAM-PROTOCOL.md`) and the operational controls.
+3. Fill the charter template (`eam-layer/charter/CHARTER-TEMPLATE.md`).
+4. Run the quick start, then `eam init` for your own organization.
 
 ## Quick start
+
+Requires Python 3.10 or later.
+
 
 ```bash
 pip install -e ".[dev]"

@@ -1,12 +1,12 @@
 # Handoff log
 
-Concise, machine-readable notes passed between agent sessions (the cloud session and the PC session, and any later session) so each always has the other's context. Git is the shared store because both sides can reach it.
+Optional. Concise, machine-readable notes passed between sessions (for example, two AI coding or agent sessions working on the same repository) so each has the other's context. Git is the shared store because every session can reach it. Entries live in `handoff/entries/`, one JSON file each, written by `eam handoff add`.
 
 ## Protocol
 
-1. Start of session: read the digest (`eam handoff digest`; the SessionStart hook prints it automatically).
+1. Start of session: read the digest (`eam handoff digest`; a session-start hook can print it automatically).
 2. During work: after each meaningful change, add an entry.
-3. End of session: add a closing entry (kind `handoff`) listing open follow-ups, then commit and push `handoff/entries/` to the working branch. The Stop hook blocks once if code changed since the last entry.
+3. End of session: add a closing entry (kind `handoff`) listing open follow-ups, then commit and push `handoff/entries/` to the working branch. `scripts/handoff_check.py` can run as a session-end hook to remind a session that changed code without logging it.
 4. Never edit a sealed entry. To correct one, add a new entry with status `superseded` referencing the old id.
 
 ## Entry fields
@@ -19,7 +19,7 @@ Concise, machine-readable notes passed between agent sessions (the cloud session
 
 ## Rules
 
-- Pointers and metadata only. No secrets, client data, IOLTA or account numbers, SSNs, Directives content, or licensed harness code. Entries are scanned for secret patterns and the boundary check scans this folder.
+- Pointers and metadata only. No secrets, client or personal data, account numbers, government IDs, confidential instructions, or licensed code. Entries are scanned for secret patterns and the boundary check scans this folder.
 - One file per entry avoids merge conflicts. Entries are small: what and why under 400 characters, lists capped.
 - Shared state beyond git (Google Doc, artifacts) is referenced through `refs`, not copied.
 

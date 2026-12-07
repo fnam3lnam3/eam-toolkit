@@ -1,6 +1,6 @@
 # Ethical Agent Management (EAM) Protocol, Version 1.0
 
-Status: Release for adoption. December 2026. License: MIT (code), CC BY 4.0 (text).
+Status: Release for adoption, toolkit v1.2. December 2026. License: MIT (code), CC BY 4.0 (text).
 
 EAM is the management system that operationalizes an agent charter (template in `eam-layer/charter/`, v1.2), the Managing Agents Playbook v0.1 (`playbook/`), and the assurance function's rankings, rules, and loops. EAM is a management system for organizations staffed by humans and AI agents. It specifies who an agent reports to, what an agent may do without a human, how much it may spend, how its work is measured, and when the organization may add more agents. Every rule below is stated so that it can be enforced in code or verified from telemetry. A rule that exists only in a prompt is a preference, not a control.
 
@@ -117,7 +117,7 @@ Staffing rule: additional Operators = ceil((oversight demand / 0.70 - oversight 
 
 ## 8. Compliance mapping (summary)
 
-| EAM element | NIST AI RMF 1.0 | NIST CSF 2.0 | ISO/IEC 42001 | EU AI Act | Professional conduct (MD, GA, ABA Op. 512) |
+| EAM element | NIST AI RMF 1.0 | NIST CSF 2.0 | ISO/IEC 42001 | EU AI Act | Professional conduct (ABA Model Rules; ABA Formal Op. 512) |
 |---|---|---|---|---|---|
 | Single human Principal | GOVERN 2 | GV.RR | 5.3 | Art. 14, 26 | Rule 5.1 and 5.3 supervision |
 | Independent Assurance | GOVERN 4, MEASURE 4 | GV.OV, ID.IM | 9.2 internal audit | Art. 17 QMS | Rule 5.3 |
@@ -134,6 +134,7 @@ Staffing rule: additional Operators = ceil((oversight demand / 0.70 - oversight 
 4. Emit telemetry events from your harness; validate with `eam report`.
 5. Appoint the Assurance agent with read-only credentials and the conduct rules in Section 3.3.
 6. Publish pseudonymized monthly telemetry (`eam pseudonymize`) to the shared benchmark if participating.
+7. Verify prompt caching after any model or runtime change: check the cached share of input tokens on one agent before switching on the rest. A silent caching failure can multiply model spend several times over.
 
 ## 10. Charter v1.2: enforcement and measurement
 

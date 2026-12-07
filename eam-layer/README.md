@@ -20,9 +20,9 @@ Nothing here depends on a particular agent runtime, and nothing here is licensed
 ## Apply it to another team in five steps
 
 1. Copy this folder into your repository, or run `eam init` to generate a filled copy for your own organization (`pip install -e .` from the toolkit root).
-2. Replace names and namesakes in `org/` with your own. Keep the roles, layers and reporting lines.
+2. Set your own agent names in `org/`. Keep the roles, layers and reporting lines.
 3. Choose the point 8 data-handling clause in `charter/CHARTER-TEMPLATE.md` and prepend the charter to every agent's instructions.
-4. Wire your harness to the contract in `adapters/ADAPTER-SPEC.md`: route model calls through the governor, hold the gated actions in `comms/approvals.yaml`, and emit the events listed in `telemetry/LOGGING-PLAN`.
+4. Wire your harness to the contract in `adapters/ADAPTER-SPEC.md`: route model calls through the governor, hold the gated actions in `comms/approvals.yaml`, and emit the events listed in `telemetry/LOGGING-PLAN.yaml` (written by `eam init`, or `eam plan` for an existing org chart).
 5. Run `eam coverage` weekly. It names any agent that has not emitted a required event, so silent gaps are caught early.
 
 ## Standard logging and reporting

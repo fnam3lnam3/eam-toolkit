@@ -56,4 +56,4 @@ Full text of each control: `protocols/OPERATIONAL-CONTROLS.md` in the toolkit ro
 
 ## Data handling
 
-Point 8, Option B (principal-directed): no signed zero-data-retention agreement is required; agents may work on confidential, privileged or trust data when the principal directs it; that data stays within the requested work and is never shared outside the firm. Other adopters choose their own clause in the charter template, and set `confidential_tiers` in the governor to match.
+The reference deployment uses point 8, Option B (principal-directed): no signed zero-data-retention agreement is required; agents may work on confidential, privileged or trust data when the principal directs it; that data stays within the requested work and is never shared outside the firm. Other adopters choose their own clause in the charter template, and set `confidential_tiers` in the governor to match.

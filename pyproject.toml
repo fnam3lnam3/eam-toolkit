@@ -1,11 +1,17 @@
 [project]
 name = "eam"
-version = "1.2.0"
+version = "1.2.1"
 description = "Ethical Agent Management: org charts, budget governance, and performance metrics for human-agent teams"
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "Juliana Neelbauer" }]
+keywords = ["AI agents", "agent governance", "Simbiot", "budget governance", "performance metrics"]
 requires-python = ">=3.10"
 dependencies = ["pyyaml>=6"]
+
+[project.urls]
+Repository = "https://github.com/fnam3lnam3/eam-toolkit"
+Issues = "https://github.com/fnam3lnam3/eam-toolkit/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
