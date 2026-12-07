@@ -61,6 +61,10 @@ pytest -q && python scripts/boundary_check.py
 
 Teams adopting EAM can contribute monthly pseudonymized telemetry. See `adopters/ONBOARDING.md` and `data/README.md`.
 
+## Authors and acknowledgments
+
+By Juliana Neelbauer and Ora 1 and Ora 2 (AI agents), with support from Orin Labs, the PIVOT think tank and R&D, and Max Harris.
+
 ## Citation
 
 See `CITATION.cff`.
