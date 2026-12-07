@@ -1,0 +1,223 @@
+# Example operations team org chart (EAM v1.2 layer).
+#
+# ROLE versus NAME. `role` is the portable job title and is what another team copies. `name` is the first name
+# your team chooses for the agent. Keep `role`, `layer`, `reports_to` and `duties`; set `name` to your own choice.
+#
+# Budgets, hold rates and review minutes are planning parameters, not measured actuals.
+# `status` records where each role stands. Planned roles are included so the staffing math shows the
+# oversight load of the full team, not only of the roles that are live.
+#
+# Reporting lines (Charter v1.2): the assurance role reports only to the principal (pt 10a). The chief of staff
+# sits above the PMO and directs operations. The chief of staff COORDINATES with assurance but cannot direct,
+# supervise or receive its findings (pt 9, 10b, 10c). The validator enforces this.
+name: Example professional-services group, operations team
+members:
+- id: principal
+  role: Principal, final decision-maker
+  name: Principal
+  layer: principal
+  kind: human
+  status: live
+  oversight_minutes_per_day: 60
+  duties:
+  - final approval
+  - written sign-off of assurance recommendations
+  - quarterly review of the assurance role
+  - charter amendments
+- id: auditor
+  role: Chief Information Security Officer and internal auditor
+  name: Chief Information Security Officer and internal auditor
+  layer: assurance
+  kind: agent
+  reports_to: principal
+  family: assurance
+  status: live
+  model_tier: standard
+  monthly_budget_usd: 60
+  held_actions_per_day: 2
+  review_minutes_per_hold: 2
+  duties:
+  - security probes
+  - internal audit
+  - monthly rankings proposal
+  - charter compliance
+  - approval reviews
+  - pause_agent on evidenced anomaly
+- id: chief-of-staff
+  role: Chief of Staff
+  name: Chief of Staff
+  layer: chief_of_staff
+  kind: agent
+  reports_to: principal
+  family: operations
+  status: planned
+  model_tier: standard
+  monthly_budget_usd: 60
+  held_actions_per_day: 2
+  review_minutes_per_hold: 2
+  duties:
+  - directs operations across the PMO and specialists
+  - sequences cross-team priorities
+  - consolidates what reaches the principal
+  - coordinates with assurance without directing it
+- id: pmo
+  role: PMO and orchestrator
+  name: PMO and orchestrator
+  layer: orchestrator
+  kind: agent
+  reports_to: chief-of-staff
+  family: operations
+  status: live
+  model_tier: standard
+  monthly_budget_usd: 150
+  held_actions_per_day: 8
+  review_minutes_per_hold: 2
+  duties:
+  - project management
+  - scheduling
+  - email and SMS
+  - read-only bank monitoring
+  - routes work to specialists
+  - relays charter amendment proposals
+- id: billing
+  role: Billing, trust accounting, receivables and reimbursements
+  name: Billing, trust accounting, receivables and reimbursements
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: finance
+  status: launched
+  model_tier: standard
+  monthly_budget_usd: 40
+  held_actions_per_day: 6
+  review_minutes_per_hold: 2
+  duties:
+  - billing
+  - trust accounting
+  - receivables
+  - reimbursements
+  - peer review with the tax role
+- id: tax
+  role: Tax and compliance, all entities
+  name: Tax and compliance, all entities
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: finance
+  status: launched
+  model_tier: standard
+  monthly_budget_usd: 40
+  held_actions_per_day: 3
+  review_minutes_per_hold: 2
+  duties:
+  - tax
+  - entity compliance filings
+  - deductions
+  - peer review with the billing role
+- id: outreach
+  role: Chief Marketing Officer, sales and business development
+  name: Chief Marketing Officer, sales and business development
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: outreach
+  status: launched
+  model_tier: economy
+  monthly_budget_usd: 30
+  held_actions_per_day: 4
+  review_minutes_per_hold: 1.5
+  duties:
+  - marketing
+  - sales
+  - business development
+  - intake peer review with the practice-support role
+- id: practice
+  role: Practice support and first drafts
+  name: Practice support and first drafts
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: practice
+  status: planned
+  model_tier: standard
+  monthly_budget_usd: 50
+  held_actions_per_day: 4
+  review_minutes_per_hold: 3
+  duties:
+  - first drafts
+  - engagement letters
+  - intake
+  - peer review with the marketing role
+- id: portfolio
+  role: Investment portfolio (view only) and lending
+  name: Investment portfolio (view only) and lending
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: finance
+  status: planned
+  model_tier: standard
+  monthly_budget_usd: 30
+  held_actions_per_day: 1
+  review_minutes_per_hold: 2
+  duties:
+  - view-only portfolio monitoring
+  - lending analysis
+- id: ip-portfolio
+  role: Cybersecurity intellectual property portfolio
+  name: Cybersecurity intellectual property portfolio
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: ip
+  status: planned
+  model_tier: standard
+  monthly_budget_usd: 30
+  held_actions_per_day: 1
+  review_minutes_per_hold: 2
+  duties:
+  - IP portfolio tracking and drafting support
+- id: strategy
+  role: Mathematics, strategy and planning
+  name: Mathematics, strategy and planning
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: strategy
+  status: planned
+  model_tier: standard
+  monthly_budget_usd: 30
+  held_actions_per_day: 1
+  review_minutes_per_hold: 2
+  duties:
+  - quantitative analysis
+  - strategy
+  - planning
+- id: trainer
+  role: Trainer
+  name: Trainer
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: operations
+  status: planned
+  model_tier: economy
+  monthly_budget_usd: 20
+  held_actions_per_day: 1
+  review_minutes_per_hold: 1.5
+  duties:
+  - trains and coaches agents and the human operator from biographies and review feedback
+- id: philanthropy
+  role: Charitable activities
+  name: Charitable activities
+  layer: specialist
+  kind: agent
+  reports_to: pmo
+  family: philanthropy
+  status: on_hold
+  model_tier: economy
+  monthly_budget_usd: 10
+  held_actions_per_day: 0.5
+  review_minutes_per_hold: 2
+  duties:
+  - charitable activities

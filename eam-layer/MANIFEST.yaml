@@ -1,0 +1,7 @@
+name: eam-layer
+version: 1.2.0
+charter: {template: "charter/CHARTER-TEMPLATE.md", version: "1.2"}
+metric_registry: {path: "telemetry/metrics.yaml", version: 1}
+org_chart: org/orgchart.base-services.yaml
+license_boundary: "No code or data from any licensed or proprietary runtime. Metadata-only telemetry crosses the boundary."
+harness_dependency: none

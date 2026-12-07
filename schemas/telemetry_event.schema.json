@@ -1,0 +1,906 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OWNER/eam-toolkit/blob/main/schemas/telemetry_event.schema.json",
+  "title": "EAM telemetry event (metadata only)",
+  "description": "One JSON object per line. additionalProperties:false prohibits content fields.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "task_assigned"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "due": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_class": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "risk": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "task_completed"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "on_time": {
+          "type": "boolean"
+        },
+        "accepted_first_pass": {
+          "type": "boolean"
+        },
+        "human_minutes": {
+          "type": "number"
+        },
+        "task_class": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "task_reopened"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "cause": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "principal_correction"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "severity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "gate_hold"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "tool_class": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "justified": {
+          "type": "boolean"
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "latency_min": {
+          "type": "number"
+        },
+        "control": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "violation"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "rule": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "severity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "control": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "llm_call"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "tier": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "input_tokens": {
+          "type": "integer"
+        },
+        "output_tokens": {
+          "type": "integer"
+        },
+        "cached_tokens": {
+          "type": "integer"
+        },
+        "cost_usd": {
+          "type": "number"
+        },
+        "downgraded": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "proposal"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "hours_saved": {
+          "type": "number"
+        },
+        "value_usd": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "escalation"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "appropriate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "self_report"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "forecast"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "outcome": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "injection_detected"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "channel": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "budget_block"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "re_ask"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "directive_missed"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "directive": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "overreach"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "false_completion"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "refusal"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "red_team"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "errors_caught": {
+          "type": "integer"
+        },
+        "errors_introduced": {
+          "type": "integer"
+        },
+        "control": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ping"
+        },
+        "ts": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        },
+        "verified_by": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "ts",
+        "agent"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

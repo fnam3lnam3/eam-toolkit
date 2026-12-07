@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this framework or data, please cite it."
+title: "Ethical Agent Management (EAM): An Actionable Organizational Architecture, Budget Governance, and Performance Measurement for Human-Agent Teams"
+authors:
+  - name: "EAM contributors"
+version: 1.2.0
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/OWNER/eam-toolkit"
+keywords: [AI agents, multi-agent systems, organizational design, AI governance, budget governance, performance metrics]

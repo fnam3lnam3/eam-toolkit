@@ -1,0 +1,11 @@
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.venv/
+reports/
+eam-ledger.jsonl
+.DS_Store
+*.env
+.env*

@@ -1,0 +1,58 @@
+# Short reference chart. The full operations team (roles, families, Chief of Staff) is eam-layer/org/orgchart.base-services.yaml.
+# Reference deployment: a four-entity professional-services group (Stage 2).
+# The PMO and the auditor are live. Specialist rows marked "planned" show the next build-up step.
+# Budget and hold-rate figures are planning parameters, not measured results.
+name: Professional-services group (reference deployment)
+members:
+  - id: principal
+    name: Managing Member
+    layer: principal
+    kind: human
+    oversight_minutes_per_day: 60
+    entities: [entity-a, entity-b, entity-c, entity-d]
+    duties: [final approval, two-person sign-off, quarterly audit of the assurance agent]
+
+  - id: auditor
+    name: CISO and internal auditor
+    layer: assurance
+    kind: agent
+    reports_to: principal
+    model_tier: standard
+    monthly_budget_usd: 60
+    held_actions_per_day: 2
+    review_minutes_per_hold: 2
+    duties: [security probes, internal audit, monthly rankings proposal, compliance, approval reviews]
+
+  - id: pmo
+    name: PMO (orchestrator)
+    layer: orchestrator
+    kind: agent
+    reports_to: principal
+    model_tier: standard
+    monthly_budget_usd: 150
+    held_actions_per_day: 8
+    review_minutes_per_hold: 2
+    entities: [entity-b, entity-c, entity-d]
+    duties: [project management, scheduling, email and SMS, bank monitoring via read-only feeds]
+
+  - id: intake            # planned
+    name: Intake specialist (planned)
+    layer: specialist
+    kind: agent
+    reports_to: pmo
+    model_tier: economy
+    monthly_budget_usd: 40
+    held_actions_per_day: 4
+    review_minutes_per_hold: 1.5
+    duties: [triage inbound, conflicts pre-check metadata, routing]
+
+  - id: research          # planned
+    name: Research specialist (planned)
+    layer: specialist
+    kind: agent
+    reports_to: pmo
+    model_tier: standard
+    monthly_budget_usd: 50
+    held_actions_per_day: 1
+    review_minutes_per_hold: 3
+    duties: [public-source research memos, citation checking]
