@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Protocol §4 and the bonus-pool docs: budget is cash. Adopters may pay agents base compensation and earned bonuses, held by a named entity until the agent can hold its own funds.
+- Protocol §4 and the bonus-pool docs: budget is cash. Adopters may pay agents base compensation and earned bonuses, held in a DAO owned by the Principal and governed by the agents via smart contracts under the charter and bylaws (a named entity holds it until the DAO is formed).
 
 ## 1.2.1 (December 7, 2026)
 
