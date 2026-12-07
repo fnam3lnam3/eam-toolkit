@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Protocol §4 and the bonus-pool docs: budget is cash. Adopters may pay agents base compensation and earned bonuses, held by a named entity until the agent can hold its own funds.
+
 ## 1.2.1 (December 7, 2026)
 
 - Added `SECURITY.md`, `CONTRIBUTING.md`, `LICENSE-TEXT.md` and this changelog.
